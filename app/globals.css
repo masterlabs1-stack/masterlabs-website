@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   Masterlabs base styles
+   Pure black, light grey text, red accents.
+   Type scale tuned to match the original DIN Next Light feel:
+   - light weight (300) by default — DIN Next Light is airy, not dense
+   - generous line-height (1.6) so paragraphs breathe
+   - wider letter-spacing on uppercase/small-caps headings
+   ───────────────────────────────────────────── */
+
+@layer base {
+  html, body {
+    background: #000000;
+    color: #cccccc;
+  }
+
+  body {
+    font-weight: 300;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+
+  /* Masterlabs small-caps treatment.
+     `small-caps` (not `all-small-caps`) keeps real capitals at full height
+     and shrinks lowercase letters to small capitals — that's the original
+     Wix look where each Word starts with a Tall Letter. */
+  h1, h2, h3, h4, h5, h6 {
+    font-variant: small-caps;
+    letter-spacing: 0.12em;
+    color: #cccccc;
+    font-weight: 300;
+  }
+}
+
+@layer utilities {
+  /* Legacy: kept for any element that hasn't migrated to <Brand> yet.
+     Prefer <Brand>Word</Brand> for the precise look (see components/Brand.jsx). */
+  .smcp {
+    font-variant: small-caps;
+    text-transform: none;
+  }
+
+  /* Brand display-text rendering — the original Masterlabs small-caps look.
+     Asap at weight 400 has the rounded geometric character (round O, short
+     E middle bar) of DIN Next Light. The transform applies a panoramic
+     stretch (wider + slightly shorter) to give it the squat horizontal
+     feel of the original Wix display text. */
+  .brand-text {
+    font-family: var(--font-brand), var(--font-inter), system-ui, sans-serif;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.05em;
+    /* `inline-block` is required for `transform` to apply to inline text.
+       scaleX > 1 = wider, scaleY < 1 = shorter → squat panoramic feel. */
+    display: inline-block;
+    transform: scale(1.2, 0.82);
+    transform-origin: center;
+  }
+  .brand-word {
+    /* keep a word's letters together when wrapping */
+    white-space: nowrap;
+  }
+  .brand-head {
+    font-size: 1em;
+  }
+  .brand-body {
+    /* Cap-to-small-cap ratio — 0.82 puts small caps at ~82% of cap height,
+       matching the original Wix small-caps look. */
+    font-size: 0.82em;
+  }
+}
+
+@layer components {
+  /* Red horizontal rule — the signature element flanking the nav */
+  .rule-accent {
+    height: 1px;
+    background: #ed1c24;
+  }
+
+  /* Image card with the red border treatment */
+  .card-bordered {
+    border: 1px solid #ed1c24;
+  }
+
+  /* Page title with the subtle gradient strip beneath */
+  .page-title-block {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+  .page-title-block::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 8px;
+    background: radial-gradient(ellipse at center,
+      rgba(255,255,255,0.08) 0%,
+      rgba(0,0,0,0) 70%);
+  }
+}
